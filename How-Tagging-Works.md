@@ -1,4 +1,5 @@
 * Tags shall be stored on each file as extended attributes named `user.tagids`
+    * On windows this is stored as an [alternate stream](https://docs.microsoft.com/en-us/openspecs/windows_protocols/ms-fscc/c54dec26-1551-4d3a-a0ea-4fa40f848eb3) with the same name
     * Containing a string of unsigned 16 bit integers (not encoded)
     * First id is a namespace identifier (more on this later)
 * A UTF8 file named `.tagnames` may exist at any directory as a way to translate the tag IDs and to allow instant renaming
