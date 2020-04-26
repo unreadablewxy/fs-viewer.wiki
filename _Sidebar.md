@@ -1,9 +1,9 @@
 ### How to..
-[Select Files](./Selection)
+[Tag & filter](./Tagging)
 
-[Filtering](./Filtering)
+[Select Files](./Selection)
 
 ### Design
 [Tagging](./How-Tagging-Works)
 
-[Extensions](./Extensions)
+[Extensions](./design/Extensions)
