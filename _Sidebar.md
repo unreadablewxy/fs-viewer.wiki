@@ -3,6 +3,8 @@
 
 [Select Files](./Selection)
 
+[Extension Development](./Extension-Development)
+
 ### Design
 [Tagging](./How-Tagging-Works)
 
