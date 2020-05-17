@@ -3,11 +3,11 @@
 
 [Select Files](./Selection)
 
-[Extension Development](./Extension-Development)
-
 ### Advanced usage
 
 [Tag namespaces](./Tag-Namespaces)
+
+[Extension Development](./Extension-Development)
 
 ### Design
 [Tagging](./How-Tagging-Works)
