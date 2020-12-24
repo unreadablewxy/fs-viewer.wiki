@@ -24,22 +24,22 @@ Services are the longest living modules exported by an extension, they interact 
 
 The application offers several "builtin" services that allows your extension to extend the behaviors of the application
 
-#### Browsing
+#### [Browsing](../../blob/master/src/browsing.ts#L43)
 * Centralizes file ordering, filtering, and selection
 
-#### Tagging
+#### [Tagging](../../blob/master/src/tag/service.ts#L18)
 * Controls tag assignment, creation, modification, and deletion
 * Performs caching and debouncing to eliminate unnecessary disk usage
 
-#### IPC
+#### [IPC](../../blob/master/src/ipc.ts#L32)
 * A unix domain socket factory
 * Allows your extension to form a connection to another program on the same machine
 
-#### Reader
+#### [Reader](../../blob/master/src/reader.ts)
 * Permits implementation of line by line file parsing via a reduction algorithm
 * Also exposes the platform specific path joining function
 
-#### Preference
+#### [Preference](../../blob/master/src/application/preference-service.ts)
 * An event emitter that triggers whenever application preferences changes
 
 ## Composition
