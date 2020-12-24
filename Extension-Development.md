@@ -6,10 +6,41 @@ Extensions allows the program to accommodate/enhance specific usage patterns tha
 
 ## Extension Anatomy
 
-An extension is comprised of an ES6 or UMD module, and an optional CSS stylesheet
+An extension is comprised of an ES6 or UMD module and optional CSS stylesheets
 * All extensions are loaded via the [inconel](https://github.com/unreadable-code/inconel) dynamic extension loading library
+  * For requirements of an extension's module, see the [Extension interface](https://github.com/unreadable-code/inconel/blob/main/src/types.ts)
+  * For properties specific to this project, see the [Project Specific Extension interface](https://github.com/unreadablewxy/fs-viewer/blob/master/src/extension.ts)
 * To store state that lives beyond that of UI components and communicate with other components, the extension is expected to create `services`
 * To affect changes in the UI, an extension may export its own ReactJS `components`
+* Asset loading is currently not supported, please do not attempt to make assumptions about placement for your files
+
+## Services
+
+Services are the longest living modules exported by an extension, they interact with components upon request, but it is completely normal for one to be used by none.
+
+[See ServiceClass](https://github.com/unreadable-code/inconel/blob/main/src/service/index.ts)
+
+### Builtin services
+
+The application offers several "builtin" services that allows your extension to extend the behaviors of the application
+
+#### Browsing
+* Centralizes file ordering, filtering, and selection
+
+#### Tagging
+* Controls tag assignment, creation, modification, and deletion
+* Performs caching and debouncing to eliminate unnecessary disk usage
+
+#### IPC
+* A unix domain socket factory
+* Allows your extension to form a connection to another program on the same machine
+
+#### Reader
+* Permits implementation of line by line file parsing via a reduction algorithm
+* Also exposes the platform specific path joining function
+
+#### Preference
+* An event emitter that triggers whenever application preferences changes
 
 ## Composition
 
