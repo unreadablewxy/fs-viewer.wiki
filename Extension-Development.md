@@ -25,21 +25,39 @@ Services are the longest living modules exported by an extension, they interact 
 The application offers several "builtin" services that allows your extension to extend the behaviors of the application
 
 #### [Browsing](../../blob/master/src/browsing.ts#L43)
+
 * Centralizes file ordering, filtering, and selection
 
 #### [Tagging](../../blob/master/src/tag/service.ts#L18)
+
 * Controls tag assignment, creation, modification, and deletion
 * Performs caching and debouncing to eliminate unnecessary disk usage
 
 #### [IPC](../../blob/master/src/ipc.ts#L32)
-* A unix domain socket factory
-* Allows your extension to form a connection to another program on the same machine
+
+* Enables your program to communicate with other programs
+* Adds support for multiplexed [binary RPC](##Binary RPC) via unix domain sockets as well as IO streams
+* Can execute external commands for operations that can't be supported in an extension
+* Being an "inter process communication" service, there is no way to establish a connection to another computer
 
 #### [Reader](../../blob/master/src/reader.ts)
-* Permits implementation of line by line file parsing via a reduction algorithm
-* Also exposes the platform specific path joining function
+
+* Exposes the platform specific path joining function
+* Permits implementation of line by line text file parsing via a reduction algorithm
+* Enables read access to
+    * files' attributes
+    * arbitrary POJO objects serialized to files
+    * arbitrary text files
+
+#### [Writer](../../blob/master/src/writer.ts)
+
+* Permits the ability to set and remove attributes from files
+* Enables very efficient incremental writes to
+    * arbitrary POJO objects serialized to files
+    * arbitrary text files
 
 #### [Preference](../../blob/master/src/application/preference-service.ts)
+
 * An event emitter that triggers whenever application preferences changes
 
 ## Composition
@@ -86,3 +104,16 @@ For Webpack users, checkout the [config builder used for this project](https://g
 ## Good Practices
 
 * CSS Namespacing - It is recommended that all styles declared by your extension be qualified by one "root" class bearing some abbreviated version of your extension's name. This minimizes the likelihood that styles between extensions will interact with each other.
+
+## Binary RPC
+
+This program has aspirations to become a hybrid application. Thus resource intensive RPC frameworks such as JSON are out of the window for, what one consider obvious, performance and battery consumption reasons
+
+* Instead we use a very minimal, enveloped protocol
+* Every message contains at least two fields:
+    * uint32 sequenceNum - The ID that would be used as a response
+    * uint32 messageSize - This includes the bytes used by this envelope
+* Response messages (i.e. procedure call responses) shall be sent back with the same sequence number as the request that lead to the response 
+* To avoid sequence number synchronization related race conditions, the least significant bit of the sequence number indicates which party initiated a particular interaction
+    * If set (odd numbers) - the interaction is started by this program
+* For an example of using this protocol see [fs-viewer-curator-extension](https://github.com/unreadablewxy/fs-viewer-curator-extension)
