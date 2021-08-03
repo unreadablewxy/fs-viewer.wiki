@@ -24,23 +24,23 @@ Services are the longest living modules exported by an extension, they interact 
 
 The application offers several "builtin" services that allows your extension to extend the behaviors of the application
 
-#### [Browsing](../../blob/master/src/browsing.ts#L43)
+#### [Browsing](../blob/master/src/browsing.ts#L43)
 
 * Centralizes file ordering, filtering, and selection
 
-#### [Tagging](../../blob/master/src/tag/service.ts#L18)
+#### [Tagging](../blob/master/src/tag/service.ts#L18)
 
 * Controls tag assignment, creation, modification, and deletion
 * Performs caching and debouncing to eliminate unnecessary disk usage
 
-#### [IPC](../../blob/master/src/ipc.ts#L32)
+#### [IPC](../blob/master/src/ipc.ts#L32)
 
 * Enables your program to communicate with other programs
 * Adds support for multiplexed [binary RPC](#binary-rpc) via unix domain sockets as well as IO streams
 * Can execute external commands for operations that can't be supported in an extension
 * Being an "inter process communication" service, there is no way to establish a connection to another computer
 
-#### [Reader](../../blob/master/src/reader.ts)
+#### [Reader](../blob/master/src/reader.ts)
 
 * Exposes the platform specific path joining function
 * Permits implementation of line by line text file parsing via a reduction algorithm
@@ -49,14 +49,14 @@ The application offers several "builtin" services that allows your extension to 
     * arbitrary POJO objects serialized to files
     * arbitrary text files
 
-#### [Writer](../../blob/master/src/writer.ts)
+#### [Writer](../blob/master/src/writer.ts)
 
 * Permits the ability to set and remove attributes from files
 * Enables very efficient incremental writes to
     * arbitrary POJO objects serialized to files
     * arbitrary text files
 
-#### [Preference](../../blob/master/src/application/preference-service.ts)
+#### [Preference](../blob/master/src/application/preference-service.ts)
 
 * An event emitter that triggers whenever application preferences changes
 
