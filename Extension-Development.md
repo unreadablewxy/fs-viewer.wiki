@@ -36,7 +36,7 @@ The application offers several "builtin" services that allows your extension to 
 #### [IPC](../../blob/master/src/ipc.ts#L32)
 
 * Enables your program to communicate with other programs
-* Adds support for multiplexed [binary RPC](##Binary RPC) via unix domain sockets as well as IO streams
+* Adds support for multiplexed [binary RPC](#binary-rpc) via unix domain sockets as well as IO streams
 * Can execute external commands for operations that can't be supported in an extension
 * Being an "inter process communication" service, there is no way to establish a connection to another computer
 
