@@ -1,5 +1,4 @@
 > This article is WIP, expect incomplete details
-# Extension Development
 
 Extensions adds functionality that enhances specific workflows i.e. stock photo management, ebook viewing. Where as the main program seeks to implement functionality common to all workflows, as well as a platform on which extensions may be built.
 
