@@ -1,8 +1,7 @@
 > This article is WIP, expect incomplete details
-
 # Extension Development
 
-Extensions allows the program to accommodate/enhance specific usage patterns that otherwise does not make sense being a part of the main program. To this end the program fulfills the role of a platform, offering services and hosts components provided by the extensions
+Extensions adds functionality that enhances specific workflows i.e. stock photo management, ebook viewing. Where as the main program seeks to implement functionality common to all workflows, as well as a platform on which extensions may be built.
 
 ## Extension Anatomy
 
@@ -10,11 +9,95 @@ An extension is comprised of an ES6 or UMD module and optional CSS stylesheets
 * All extensions are loaded via the [inconel](https://github.com/unreadable-code/inconel) dynamic extension loading library
   * For requirements of an extension's module, see the [Extension interface](https://github.com/unreadable-code/inconel/blob/main/src/types.ts)
   * For properties specific to this project, see the [Project Specific Extension interface](https://github.com/unreadablewxy/fs-viewer/blob/master/src/extension.ts)
-* To store state that lives beyond that of UI components and communicate with other components, the extension is expected to create `services`
 * To affect changes in the UI, an extension may export its own ReactJS `components`
+* To store state that lives beyond that of UI components and communicate with other components, the extension is expected to create `services`
 * Asset loading is currently not supported, please do not attempt to make assumptions about placement for your files
 
-## Services
+# Extending the User Interface
+
+An extension may define 3 different types of UI components:
+
+* Menus - Examples of menus include the top level buttons for `filtering`, `thumbnails`, and `ordering`
+* Modes - Top level activities such as the `gallery` & `stage` are builtin modes
+* Extras - Specific to extensions, these are always visible overlays that are not required to conform any specific appearance requirements
+
+They should be exported from your extension's module as definition objects
+
+```js
+export const menus = [
+    MenuDefinition,
+];
+
+export const extras = [
+    OverlayDefinition,
+];
+
+export const modes = [
+    ActivityDefinition,
+];
+```
+
+All components may be stateful
+* However this state is lost when the component is detached from the DOM, which typically happens when a menu hides or the active mode changes
+* Less ephemeral state should be kept in `services`, which a component may declare its intention to access via their definition objects
+    * These services are then bound by name to the component's props
+
+## Menus
+
+Menus exists for one of two purposes:
+
+1. Displaying information about the current file or mode
+2. Editing user preferences
+    * Menus are the only components exported by an extension that may change preferences
+    * As a security measure, extensions may only change preferences prefixed by its own namespace
+
+A Menu can be associated with multiple `mode`s and are aware of the active mode
+
+* It is possible for a menu to exhibit Mode specific behavior
+    * i.e. Batch tagging is only available in gallery mode
+
+Example definition:
+```js
+export const Definition = {
+    id: "my-menu",
+    icon: mdiAlphaMBox,
+    label: "My Menu",
+    services: ["browsing"],
+    component: Component,
+    selectPreferences: ({
+        somePreference,
+    }): PreferenceMappedProps => ({
+        somePreference,
+    }),
+};
+```
+
+## Modes
+
+Commanding the majority of the user's attention, modes are top level activities
+
+* Only one mode is ever displayed at a time, granting it exclusive access to the entire client area
+* A mode must be defined with a unique `path`, which serves as its ID in navigation as well as allowing `menus` & `extras` to target it for composition
+* Navigating to a different mode can be performed by the `onNavigate` function passed to the mode's component via its props
+
+Example definition:
+```js
+export const Definition = {
+    id: "my-activity",
+    path: "/my-activity",
+    services: ["tagging"],
+    component: Component,
+    selectPreferences: ({
+        somePreference,
+    }): PreferenceMappedProps => ({
+        somePreference,
+    }),
+}
+```
+
+# Services
+
+## Built-in Services
 
 Services are the longest living modules exported by an extension, they interact with components upon request, but it is completely normal for one to be used by none.
 
@@ -69,21 +152,6 @@ Composition refers to the addition of UI components to the program
 * Properties are passed to components props by their definitions
 * Components comes in three flavors
 
-### Menus
-
-The top level buttons including `filtering`, `thumbnails`, and `ordering` are considered "Menus"
-* Menus are offered full control over all preferences of the program
-* A menu's lifespan is restricted to its visibility
-
-### Modes
-
-A mode is a top level activity. The `gallery` & `stage` are builtin modes
-* It is guaranteed that only one mode is presented at any given time
-
-### Extras
-
-Extras allows extensions to add components above a mode as a floating control
-* While not required, these should be absolute positioned for predictable placements
 
 ## Replacement
 
